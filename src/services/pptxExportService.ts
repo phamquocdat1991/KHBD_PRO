@@ -1,10 +1,12 @@
-import {saveAs} from 'file-saver';
 import {LessonPlan} from '../types';
 
 export class PptxExportService {
   static async exportSlideDeck(lesson:LessonPlan):Promise<void> {
     if(!lesson.slides?.length) throw new Error('Chưa có kịch bản slide cho bài dạy này.');
-    const {default:PptxGenJS}=await import('pptxgenjs');
+    const [{default:PptxGenJS},{saveAs}]=await Promise.all([
+      import('pptxgenjs'),
+      import('file-saver'),
+    ]);
     const deck=new PptxGenJS();
     deck.layout='LAYOUT_WIDE';
     deck.author='KHBD AI PRO'; deck.subject=lesson.subject; deck.title=lesson.title;

@@ -1,13 +1,19 @@
-import {
-  Document, Paragraph, TextRun, Table, TableRow, TableCell,
-  WidthType, AlignmentType, BorderStyle, Packer
-} from 'docx';
-import { saveAs } from 'file-saver';
+import type { Paragraph, Table, TableRow, TableCell } from 'docx';
 import { LessonPlan, TeacherProfile } from '../types';
 import { stepLabels, tableHeaders, stepTime } from './lessonPresentation';
 
 export class DocxExportService {
   static async exportLessonPlanToDocx(lesson: LessonPlan, teacher?: TeacherProfile | null): Promise<void> {
+    const [
+      {
+        Document, Paragraph, TextRun, Table, TableRow, TableCell,
+        WidthType, AlignmentType, BorderStyle, Packer
+      },
+      { saveAs }
+    ] = await Promise.all([
+      import('docx'),
+      import('file-saver')
+    ]);
     const en = lesson.language === 'en';
     const tr = (vi: string, english: string) => en ? english : vi;
 

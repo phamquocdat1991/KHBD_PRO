@@ -92,7 +92,7 @@ export const AppHeader: React.FC = () => {
             >
               <option value="gemini-3.8-flash" className="bg-white text-slate-800">Gemini 3.8 Flash</option>
               <option value="gemini-3.6-flash" className="bg-white text-slate-800">Gemini 3.6 Flash</option>
-              <option value="gemini-2.5-flash" className="bg-white text-slate-800">Gemini 2.5 Flash</option>
+              <option value="gemini-3.5-flash-lite" className="bg-white text-slate-800">Gemini 3.5 Flash-Lite (Nhanh)</option>
             </select>
           </div>
 
